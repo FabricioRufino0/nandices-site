@@ -29,8 +29,8 @@ O site possui seis páginas reais e indexáveis:
 
 Todos os contatos comerciais são encaminhados ao WhatsApp. Não há carrinho, checkout, login, pagamento, pedido persistido ou montagem automática de encomenda.
 
-- Bolos: R$ 90,00/kg, pedido mínimo de 1,5 kg e calculadora de peso/preço em `/estimativa`.
-- Docinhos: 12 sabores com CTA contextual para consultar cada produto.
+- Bolos: R$ 100,00/kg, pedido mínimo de 1,5 kg e calculadora de peso/preço em `/estimativa`.
+- Docinhos: 12 sabores de 20 g por unidade com contato pelo WhatsApp. Por 100 unidades, R$ 220,00 para Tradicionais, R$ 250,00 para Gourmet e R$ 280,00 para Pistache.
 - Caixa Degustação: 12 unidades, R$ 65,00 e antecedência mínima de 7 dias.
 - Docinhos personalizados: pedido mínimo de 50 unidades e antecedência mínima de 45 dias, com CTA direto para o WhatsApp.
 - Frete: estimativa separada, sempre sujeita à confirmação pela Nandices.

@@ -4,7 +4,9 @@ Este repositório contém o código do site da Nandices. O código e os testes l
 
 ## Contexto obrigatório
 
-Antes de alterar comportamento, conteúdo, interface, arquitetura ou infraestrutura, comece por:
+Ao iniciar ou retomar o projeto, leia `codex.md` e consulte `design.md` e `stack.md` conforme a tarefa.
+
+Antes de alterar comportamento, conteúdo, interface, arquitetura ou infraestrutura, comece pelo MOC:
 
 `C:\Users\fabri\OneDrive\Documentos\OBSIDIAN-ARQUIVOS\Segundo cerebro\01 - Projetos\Nandices\Nandices - MOC.md`
 

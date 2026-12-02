@@ -124,7 +124,8 @@ header nav a[aria-current=page]{background:var(--cream-soft);color:var(--blue-de
 .catalog-rail button[aria-current=true] small{background:#fff;color:var(--blue-deep)}
 .catalog-category{margin-bottom:82px;scroll-margin-top:168px}
 .catalog-category:last-child{margin-bottom:0}
-.catalog-category>h2{display:flex;align-items:center;gap:20px;margin-bottom:30px;padding-bottom:15px;border-bottom:1px solid var(--line);font-size:clamp(36px,3.1vw,43px)}
+.catalog-category>h2{display:flex;align-items:center;gap:20px;margin-bottom:10px;padding-bottom:15px;border-bottom:1px solid var(--line);font-size:clamp(36px,3.1vw,43px)}
+.catalog-category-price{margin:0 0 20px;color:var(--muted);font-size:14px}
 .catalog-category>h2::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,var(--caramel),transparent)}
 .catalog-page .sweet-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .catalog-contact{border-radius:var(--radius-lg);background:var(--blue-deep);box-shadow:var(--shadow-soft)}

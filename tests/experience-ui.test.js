@@ -12,7 +12,9 @@ test('experiência orienta a escolha e mantém o catálogo confortável em mobil
   const base=`http://127.0.0.1:${server.httpServer.address().port}`;
 
   await page.goto(base);
+  await expect(page.getByRole('link',{name:/^Nandices Confeitaria$/i})).toHaveCount(2);
   await expect(page.getByText('Confeitaria artesanal em Sobradinho, DF',{exact:true})).toBeVisible();
+  await expect(page.locator('.cake-pricing')).toContainText('R$ 100,00/kg');
   await expect(page.locator('.order-guide li')).toHaveCount(3);
   await expect(page.locator('.tasting,.personal')).toHaveCount(0);
   assert.ok(await page.locator('.cakes').evaluate((cakes)=>cakes.compareDocumentPosition(document.querySelector('.about'))&Node.DOCUMENT_POSITION_FOLLOWING));
@@ -24,13 +26,20 @@ test('experiência orienta a escolha e mantém o catálogo confortável em mobil
 
   await page.goto(base+'/docinhos');
   const rail=page.locator('.catalog-rail');
-  await expect(rail.getByRole('button',{name:'Tradicionais · 6'})).toBeVisible();
-  await expect(rail.getByRole('button',{name:'Gourmet · 5'})).toBeVisible();
-  await expect(rail.getByRole('button',{name:'Pistache · 1'})).toBeVisible();
+  await expect(rail.getByRole('button',{name:'Tradicionais 6'})).toBeVisible();
+  await expect(rail.getByRole('button',{name:'Gourmet 5'})).toBeVisible();
+  await expect(rail.getByRole('button',{name:'Pistache 1'})).toBeVisible();
   assert.equal(await rail.evaluate(element=>getComputedStyle(element).flexDirection),'row');
   assert.ok((await rail.boundingBox()).width>340);
   await expect(page.locator('.tasting,.personal')).toHaveCount(0);
-  await page.setViewportSize({width:1440,height:900});
+  for(const width of [390,1440]){
+   await page.setViewportSize({width,height:900});
+   for(const [category,price] of [['tradicional','220'],['gourmet','250'],['pistache','280']]){
+    await expect(page.locator(`#categoria-${category}`)).toContainText(`R$ ${price},00 por 100 unidades`);
+   }
+   await expect(page.getByText('20 g',{exact:true})).toHaveCount(12);
+   assert.ok(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+  }
   const contactBox=await page.locator('.catalog-contact').boundingBox();
   await expect(page.locator('#quanto-pedir')).toHaveCount(0);
   await expect(page.getByRole('link',{name:/Calcular quantidade de docinhos/})).toHaveAttribute('href','/estimativa#quanto-pedir');
@@ -52,7 +61,7 @@ test('experiência orienta a escolha e mantém o catálogo confortável em mobil
   await calculator.locator('button[type="submit"]').click();
   await expect(calculator.locator('.planner-result')).toContainText('100 a 150 docinhos');
   await expect(calculator.locator('.planner-result')).toContainText('2,5 kg');
-  await expect(calculator.locator('.planner-result')).toContainText('R$ 225,00');
+  await expect(calculator.locator('.planner-result')).toContainText('R$ 250,00');
   await calculator.getByLabel('Tipo de evento para os docinhos').selectOption('casamento');
   await expect(calculator.locator('.planner-result')).toHaveCount(0);
   await calculator.locator('button[type="submit"]').click();

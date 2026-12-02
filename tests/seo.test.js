@@ -43,7 +43,8 @@ test('sitemap publica só as seis rotas canônicas com lastmod estável',()=>{
  const xml=sitemapXml(origin);
  const locations=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,location])=>location);
  assert.deepEqual(locations,expected.map(path=>`${origin}${path}`));
- assert.equal((xml.match(/<lastmod>2026-10-09<\/lastmod>/g)||[]).length,6);
+ const dates=[...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(([,date])=>date);
+ assert.deepEqual(dates,['2026-12-02','2026-12-02','2026-12-02','2026-10-09','2026-10-09','2026-10-09']);
 });
 
 test('arquivos públicos de descoberta referenciam as páginas canônicas',async()=>{

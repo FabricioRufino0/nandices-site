@@ -12,10 +12,10 @@ test('catálogo mostra todos os produtos, navega por categoria e mantém CTAs co
   await page.goto(`${base}/docinhos`);
   await expect(page.locator('.sweet-grid article')).toHaveCount(12);
   for(const [label,count,id] of [['Tradicionais',6,'tradicional'],['Gourmet',5,'gourmet'],['Pistache',1,'pistache']]){
-   await expect(page.locator('.catalog-rail').getByRole('button',{name:new RegExp(`^${label} · ${count}$`)})).toBeVisible();
+   await expect(page.locator('.catalog-rail').getByRole('button',{name:`${label} ${count}`,exact:true})).toBeVisible();
    await expect(page.locator(`#categoria-${id}`)).toHaveCount(1);
   }
-  await page.locator('.catalog-rail').getByRole('button',{name:'Gourmet · 5'}).click();
+  await page.locator('.catalog-rail').getByRole('button',{name:'Gourmet 5'}).click();
   await expect(page).toHaveURL(/\/docinhos$/);
   await expect(page.locator('#categoria-gourmet h2')).toBeInViewport();
   await expect(page.locator('.sweet-grid article').first().getByRole('link',{name:'Consultar pelo WhatsApp'})).toHaveAttribute('href',/wa\.me/);

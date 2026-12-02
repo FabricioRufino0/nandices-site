@@ -2,8 +2,8 @@ export const LOT_SIZE = 50;
 export const MAX_SWEETS = 500;
 export const QUANTITIES = Array.from({length:MAX_SWEETS / LOT_SIZE},(_,i)=>(i+1)*LOT_SIZE);
 export const CUPS = ['Branquinho','Pistache','Chocolate'];
-export const PRICES = {Tradicional:9500,Gourmet:11000,Pistache:13500}; // centavos por lote
-export const CAKE = {perKg:9000,minKg:1.5};
+export const PRICES = {Tradicional:11000,Gourmet:12500,Pistache:14000}; // centavos por lote de 50
+export const CAKE = {perKg:10000,minKg:1.5};
 export const TASTING = {price:6500,units:12,leadDays:7};
 export const money = cents => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100);
 export const number = value => new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(value);

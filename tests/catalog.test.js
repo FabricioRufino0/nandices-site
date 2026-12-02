@@ -19,9 +19,9 @@ test('estimativa de docinhos usa faixas comerciais de 50',()=>{
  assert.equal(formatSweetsRange({min:150,max:200}),'150 a 200');
 });
 test('estimativa de bolo respeita mínimo e preço em centavos',()=>{
- for(const [guests,kg,cents] of [[5,1.5,13500],[10,1.5,13500],[20,2,18000],[23,2.3,20700],[25,2.5,22500],[35,3.5,31500]])assert.deepEqual(estimateCake(guests),{guests,kg,estimatedCents:cents});
+ for(const [guests,kg,cents] of [[5,1.5,15000],[10,1.5,15000],[20,2,20000],[23,2.3,23000],[25,2.5,25000],[35,3.5,35000]])assert.deepEqual(estimateCake(guests),{guests,kg,estimatedCents:cents});
  assert.throws(()=>estimateCake(0));assert.throws(()=>estimateCake(2.5));
- assert.match(cakeEstimateMessage(estimateCake(25)),/R\$ 225,00/);
+ assert.match(cakeEstimateMessage(estimateCake(25)),/R\$ 250,00/);
 });
 test('CTAs e apresentação das forminhas mantêm a navegação interna sem hash público',async()=>{
  const hero=await readFile('src/components/BrandHero.jsx','utf8');
