@@ -21,7 +21,7 @@ export default function EstimateCalculator(){
    setResult({sweets,cake});
    setError('');
    track('sweets_estimate_completed',{event_type:sweets.event,guests:sweets.guests,quantity_min:sweets.min,quantity_max:sweets.max});
-   track('cake_estimate_completed',{guests:cake.guests,cake_kg:cake.kg,estimated_value:cake.estimatedCents});
+   track('cake_estimate_completed',{guests:cake.guests,cake_kg:cake.kg,estimated_value:cake.estimatedCents/100});
   }catch(err){setResult(null);setError(err.message)}
  }
 

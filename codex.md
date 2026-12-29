@@ -30,3 +30,44 @@ Base GitHub `main` em `6aba7f9`, com alteração local em `codex/cardapio-precos
 ## Privacidade antes da publicação em 2026-12-02
 
 Em sessões limpas de Chrome nas seis rotas, não foram observados cookies, cabeçalhos Set-Cookie nem chaves em localStorage ou sessionStorage. A prévia fez requisições à própria origem. A versão então publicada também carregou o beacon do Cloudflare Web Analytics. O contato com a Nanda é feito por link do WhatsApp e o Worker recebe o CEP apenas quando o visitante solicita a estimativa. Esta atualização mantém as integrações e a configuração de analytics existentes. A verificação após o deploy deve confirmar as mesmas origens e repetir a inspeção de armazenamento.
+
+## Privacidade e cookies em 2026-12-29
+
+A branch codex/privacidade-cookies parte da revisão publicada 9b46fe6. As rotas /privacidade e /termos têm HTML pré-renderizado e links no rodapé. Os termos documentam confirmação pelo WhatsApp, frete estimado e atendimento para alterações e cancelamentos conforme o fluxo vigente.
+
+O aceite e a recusa dos cookies de análise têm o mesmo destaque. O GA4 fica bloqueado até o aceite e pode ser revogado no rodapé ou na política. A preferência é registrada no navegador por até 180 dias de validade. O GA4 usa os cookies próprios _ga e _ga_* após aceite. A revogação desativa a coleta e expira cookies acessíveis no domínio. A fila dedicada ao Google impede o reenvio retroativo dos eventos feitos antes do aceite.
+
+O contato por link externo leva ao WhatsApp. Instagram também é link externo. A consulta de frete envia o CEP ao Worker explicitamente e resolve a localidade pelo ViaCEP e a rota pelo Mapbox. Não há conta ou checkout. O Cloudflare Web Analytics observado no site público é independente do GA4 e documentado pela Cloudflare como medição de desempenho sem cookies de análise. Logs e controles de proteção da hospedagem exigem revisão no ambiente publicado.
+
+Antes de publicar, validar com a Nanda a identificação formal do negócio, o canal de atendimento e as práticas de retenção e cancelamento. No fluxo GA4, revisar retenção e manter a medição otimizada desativada, especialmente cliques externos que poderiam capturar detalhes de encomenda na URL. Depois de publicar, repetir a inspeção de rede, cookies e armazenamento em sessão limpa e conferir o beacon da Cloudflare. Consulte [GA4 e ícones](docs/ga4-e-icones.md), o [guia de cookies da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@display-file/file) e o [Decreto 7.962/2013](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm).
+
+Validação local em Chrome headless a 390 e 1440 px. A suíte passou com 66 testes e a build gerou as oito páginas. O teste de consentimento interceptou o script do GA4 para verificar a ativação, simulou os dois cookies e confirmou a remoção e a sincronização da revogação entre abas. O ambiente local não tinha Edge, então a suíte usou Chrome. A alteração ainda está na cópia de trabalho local.
+
+### Revisão final de termos e privacidade
+
+Os textos esclarecem conferência e correção dos dados da encomenda antes do aceite, o exercício do direito de arrependimento pelo WhatsApp quando aplicável e os direitos de privacidade e critérios de retenção. A revisão tomou como referência a LGPD (arts. 7º, 8º, 9º, 18 e 33), o CDC (art. 49), o Decreto 7.962/2013 (arts. 2º, 4º e 5º), o guia de cookies da ANPD e a Resolução CD/ANPD nº 19/2024.
+
+Pendências de publicação e operação:
+
+- Obter com a Nanda o nome formal do fornecedor, a identificação fiscal aplicável e os endereços físico e eletrônico autorizados para divulgação. O catálogo identifica a marca e o WhatsApp, mas isso ainda não resolve a identificação do fornecedor nos termos do art. 2º.
+- Conferir as condições da oferta e as informações essenciais dos produtos, inclusive riscos e ingredientes relevantes, e validar no WhatsApp a rotina de resumo e confirmação da encomenda, atendimento, cancelamento, arrependimento e reembolso conforme aplicável. O texto não comprova a execução do atendimento.
+- Confirmar o canal para exercer direitos da LGPD, as práticas de retenção e descarte, as bases legais por finalidade e os fornecedores envolvidos. Avaliar se há transferência internacional e confirmar as salvaguardas aplicáveis. O prazo configurado dos cookies não informa quanto tempo os eventos ficam na propriedade GA4.
+- Verificar na propriedade real do GA4 a retenção e a desativação da Medição otimizada para evitar captura da URL completa do WhatsApp. A inspeção local usa uma tag simulada e não valida o painel nem o que a hospedagem injeta. Repetir a checagem em sessão limpa no domínio após a publicação.
+
+O procedimento reutilizável foi incorporado à nota Cookies e Privacidade em Sites do Segundo Cérebro. A revisão local não encerra as pendências acima.
+
+Após a revisão editorial, a suíte completa passou novamente com 66 testes em Chrome. A verificação de navegador simulou a tag do GA4 e confirmou o posicionamento central na parte inferior a 390 e 1440 px, além de recusa, aceite e revogação entre abas. A build gerou as oito rotas públicas.
+
+### Dados comerciais confirmados por Fabrício
+
+A Nanda atua como pessoa física, sem CNPJ. A responsável informada é Maria Fernanda Farias Jeveaux, no Condomínio RK, em Sobradinho/DF. Ela aceita Pix e dinheiro, não cobra sinal atualmente e confirma encomendas pelo WhatsApp. As conversas e os registros de atendimento ficam nesse canal sem prazo fixo de exclusão. A política explicita o fim da finalidade e as hipóteses legais de conservação; a prática de descarte ainda precisa ser validada. Isso se refere aos dados de atendimento e não muda o inventário de Cloudflare, frete e GA4. O catálogo descreve ingredientes de destaque, entre eles leite e derivados, amendoim e pistache; a composição completa e o contato cruzado não foram verificados.
+
+O nome civil completo e a localização autorizada foram registrados. Ainda é preciso confirmar se a identificação do Condomínio RK sem complemento atende à identificação física do fornecedor. Confirmar a rotina de descarte das conversas e as condições de cancelamento e reembolso que ainda não foram relatadas. A propriedade GA4 continua inacessível pela conta ativa no navegador.
+
+### Identificação pública do fornecedor
+
+Revisão pré-publicação com dez agentes. 66 testes passaram em Chrome e a build gerou oito páginas. Corrigidos contraste e recorte dos banners, menu no tablet, CEP inválido no link de atendimento, unidade da estimativa de bolo no GA4 e expiração do consentimento com a aba aberta. A propriedade real segue pendente de verificação.
+
+Fabrício autorizou o uso do CPF e do Condomínio RK na prévia. A identificação fiscal em Termos e Privacidade depende de PUBLIC_SUPPLIER_CPF no ambiente de build. O valor fica fora do Git e do vault e aparece no HTML gerado. Conferir a configuração no ambiente de publicação.
+
+Verificação da versão de entrega após a atualização do lockfile: npm audit sem vulnerabilidades, 66 testes aprovados em Chrome, oito páginas em nove larguras, GA4 interceptado e simulação de publicação via Wrangler aprovada. A revisão do painel GA4 ficou para depois da publicação por decisão de Fabrício.

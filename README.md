@@ -12,6 +12,8 @@ O site possui seis páginas reais e indexáveis:
 - `/caixa-degustacao` — Apresentação da Caixa Degustação, com fotografia, composição, valor, prazo e contato direto.
 - `/personalizados` — Apresentação dos docinhos personalizados, com exemplo fotográfico, condições e contato direto.
 - `/frete` — Consulta de estimativa de entrega pelo CEP e informações sobre retirada no Distrito Federal. O cálculo automático depende do Worker e da configuração privada de entrega.
+- `/privacidade` — Política de Privacidade e informações sobre cookies.
+- `/termos` — Termos de Uso e condições de encomenda.
 
 `/encomenda` e `/encomenda/` continuam como redirecionamentos permanentes para `/docinhos`. Links antigos da Home com `?section=degustacao` ou `?section=personalizados` levam às páginas correspondentes.
 
@@ -68,6 +70,6 @@ Os testes usam Node e Playwright com Edge headless. A suíte verifica cálculos,
 
 ## Configuração
 
-O telefone usado pelo helper de WhatsApp fica em `src/lib/orders.js`. Analytics é opcional via `VITE_GA_MEASUREMENT_ID`; os eventos não enviam CEP, mensagens, endereços ou outros dados pessoais.
+O telefone usado pelo helper de WhatsApp fica em `src/lib/orders.js`. O GA4 é opcional via `VITE_GA_MEASUREMENT_ID` e só carrega após o aceite de cookies de análise. Os eventos manuais omitem CEP, mensagens e endereço. Veja a [configuração da propriedade GA4](docs/ga4-e-icones.md) antes de publicar.
 
 O frete usa a API local `/api/delivery`, com o Worker em `worker/` e as variáveis sensíveis configuradas fora do bundle. Segredos de Mapbox, origem de entrega e arquivos `.dev.vars` nunca devem ser commitados.

@@ -11,13 +11,18 @@ const content={
  '/frete':{eyebrow:'CONTINUE EXPLORANDO',title:'Agora escolha seus favoritos',description:'Veja os bolos e docinhos da Nandices para a sua comemoração.',label:'Ver bolos e docinhos',href:'/'}
 };
 
-export default function Footer({path}){
+export default function Footer({path,onManageCookies}){
  const {eyebrow,title,description,label,href,message}=content[path]||content['/'];
  return <footer className="contact site-footer">
   <p className="eyebrow">{eyebrow}</p>
   <h2>{title}</h2>
   <p>{description}</p>
   {href?<a className="button" href={href}>{label} <span aria-hidden="true">↗</span></a>:<WA cta_location="footer" message={message}>{label}</WA>}
+  <div className="site-footer__legal" role="navigation" aria-label="Privacidade e termos">
+   <a href="/privacidade" aria-current={path==='/privacidade'?'page':undefined}>Política de Privacidade</a>
+   <a href="/termos" aria-current={path==='/termos'?'page':undefined}>Termos de Uso</a>
+   <button type="button" onClick={onManageCookies}>Preferências de cookies</button>
+  </div>
   <div className="site-footer__base"><a href="/" className="wordmark"><BrandName/><span>CONFEITARIA</span></a><a className="text-link" href="https://www.instagram.com/nandices.confeitaria/" target="_blank" rel="noopener noreferrer">@nandices.confeitaria <span aria-hidden="true">↗</span></a><small>© Nandices Confeitaria</small></div>
  </footer>;
 }

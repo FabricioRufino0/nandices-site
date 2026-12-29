@@ -37,14 +37,14 @@ test('descrições de todas as rotas permanecem na faixa recomendada',()=>{
  for(const [path,meta] of Object.entries(routeMetadata))assert.ok(meta.description.length>=120&&meta.description.length<=160,`${path}: ${meta.description.length} caracteres`);
 });
 
-test('sitemap publica só as seis rotas canônicas com lastmod estável',()=>{
+test('sitemap publica as oito rotas canônicas com lastmod estável',()=>{
  const origin='https://nandicesconfeitaria.com.br';
- const expected=['/','/docinhos','/estimativa','/caixa-degustacao','/personalizados','/frete'];
+ const expected=['/','/docinhos','/estimativa','/caixa-degustacao','/personalizados','/frete','/privacidade','/termos'];
  const xml=sitemapXml(origin);
  const locations=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,location])=>location);
  assert.deepEqual(locations,expected.map(path=>`${origin}${path}`));
  const dates=[...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(([,date])=>date);
- assert.deepEqual(dates,['2026-12-02','2026-12-02','2026-12-02','2026-10-09','2026-10-09','2026-10-09']);
+ assert.deepEqual(dates,['2026-12-02','2026-12-02','2026-12-02','2026-10-09','2026-10-09','2026-10-09','2026-12-29','2026-12-29']);
 });
 
 test('arquivos públicos de descoberta referenciam as páginas canônicas',async()=>{

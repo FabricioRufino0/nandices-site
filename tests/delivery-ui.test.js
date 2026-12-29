@@ -19,7 +19,10 @@ test('navegador: estimativa válida, endereço inválido/ambíguo, falha e preç
   const calculate=()=>delivery.getByRole('button',{name:'Calcular frete',exact:true}).click();
   await calculate();await expect(delivery.locator('.freight-result')).toContainText('11,84');
   assert.deepEqual(requests,[{cep:'70000000'}]);
-  for(const invalid of ['', '123','700000000','abc70000000','00000000']){await page.fill('#delivery-cep',invalid);await calculate();assert.equal(requests.length,1)}
+  for(const invalid of ['', '123','700000000','abc70000000','00000000']){await page.fill('#delivery-cep',invalid);await calculate();assert.equal(requests.length,1)
+   const link=await delivery.getByRole('link',{name:'Consultar entrega pelo WhatsApp'}).getAttribute('href');
+   assert.doesNotMatch(new URL(link).searchParams.get('text'),/para o CEP/);
+  }
   await page.fill('#delivery-cep','70000-001');await expect(delivery.locator('.freight-result')).toHaveCount(0);
   for(const http of [400,422,200]){
    result={http,body:{...quote,status:'address_review_required',error:'texto não confiável'}};

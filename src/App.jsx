@@ -1,6 +1,7 @@
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {sweets,cakes} from './data/catalog';
-import {initAnalytics} from './lib/analytics.js';
+import CookiePreferences from './components/CookiePreferences.jsx';
+import {PrivacyPolicy,TermsOfUse} from './components/LegalPages.jsx';
 import {CAKE,money,number} from './data/commerce.js';
 import WA from './components/WhatsApp.jsx';
 import BrandName from './components/BrandName.jsx';
@@ -14,8 +15,6 @@ import Footer from './components/Footer.jsx';
 import {TastingPage,PersonalizedPage} from './components/SpecialPages.jsx';
 import {routeMetadata} from './data/routes.js';
 import {track} from './lib/orders.js';
-
-initAnalytics(import.meta.env.VITE_GA_MEASUREMENT_ID);
 
 const Arrow=()=> <span aria-hidden="true">↗</span>;
 
@@ -47,6 +46,16 @@ function Home(){
 export default function App({pathname}={}){
  const path=(pathname??(typeof window==='undefined'?'/':window.location.pathname)).replace(/\/$/,'')||'/';
  const [menu,setMenu]=useState(false);
+ const [cookieSettings,setCookieSettings]=useState(false);
+ const cookieSettingsTrigger=useRef(null);
+ const openCookieSettings=event=>{
+  cookieSettingsTrigger.current=event.currentTarget;
+  setCookieSettings(true);
+ };
+ const closeCookieSettings=()=>{
+  setCookieSettings(false);
+  cookieSettingsTrigger.current?.focus({preventScroll:true});
+ };
  useEffect(()=>{const meta=routeMetadata[path]||routeMetadata['/'];document.title=meta.title;document.querySelector('meta[name="description"]')?.setAttribute('content',meta.description)},[path]);
  useEffect(()=>{if(path!=='/')return;const section=new URLSearchParams(window.location.search).get('section');const destination={personalizados:'/personalizados',degustacao:'/caixa-degustacao'}[section];if(destination)window.location.replace(destination)},[path]);
  const nav=[
@@ -63,5 +72,7 @@ export default function App({pathname}={}){
   event.preventDefault();
   document.querySelector(item.target)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  };
- return <><a className="skip" href="#conteudo">Pular para o conteúdo</a><header><a className="wordmark" href="/"><BrandName/><span>CONFEITARIA</span></a><nav id="navigation" className={menu?'open':''} aria-label="Navegação principal">{nav.map(item=><a key={item.label} href={item.href} aria-current={path===item.href?'page':undefined} onClick={navigateTo(item)}>{item.label}</a>)}<WA className="nav-whatsapp" cta_location="menu">Pedir pelo WhatsApp</WA></nav><WA className="button header-cta" cta_location="header"><span className="desktop-label">Pedir pelo WhatsApp</span><span className="mobile-label">Pedir</span></WA><a className="header-instagram" href="https://www.instagram.com/nandices.confeitaria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Nandices (abre em nova aba)" onClick={()=>track('instagram_click',{cta_location:'header'})}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><button className="menu-button" aria-expanded={menu} aria-controls="navigation" onClick={()=>setMenu(!menu)}>{menu?'Fechar':'Menu'}</button></header><main id="conteudo">{path==='/docinhos'?<SweetsCatalog/>:path==='/estimativa'?<EstimatePage/>:path==='/caixa-degustacao'?<TastingPage/>:path==='/personalizados'?<PersonalizedPage/>:path==='/frete'?<><section className="section page-intro"><p className="eyebrow">ENTREGA NO DF</p><h1>Consulte o frete</h1><p>Informe o CEP para consultar a estimativa de entrega.</p><ul className="page-intro__list"><li>Informe o CEP para consultar a estimativa de distância e valor do frete.</li><li>A Nanda confirma a entrega e o valor final pelo WhatsApp.</li></ul></section><Delivery/></>:path==='/'?<Home/>:<section className="section page-intro"><h1>Página não encontrada</h1><a className="button" href="/">Voltar ao início</a></section>}</main><Footer path={path}/></>;
+ return <><a className="skip" href="#conteudo">Pular para o conteúdo</a><header><a className="wordmark" href="/"><BrandName/><span>CONFEITARIA</span></a><nav id="navigation" className={menu?'open':''} aria-label="Navegação principal">{nav.map(item=><a key={item.label} href={item.href} aria-current={path===item.href?'page':undefined} onClick={navigateTo(item)}>{item.label}</a>)}<WA className="nav-whatsapp" cta_location="menu">Pedir pelo WhatsApp</WA></nav><WA className="button header-cta" cta_location="header"><span className="desktop-label">Pedir pelo WhatsApp</span><span className="mobile-label">Pedir</span></WA><a className="header-instagram" href="https://www.instagram.com/nandices.confeitaria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Nandices (abre em nova aba)" onClick={()=>track('instagram_click',{cta_location:'header'})}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><button className="menu-button" aria-expanded={menu} aria-controls="navigation" onClick={()=>setMenu(!menu)}>{menu?'Fechar':'Menu'}</button></header><main id="conteudo">{path==='/docinhos'?<SweetsCatalog/>:path==='/estimativa'?<EstimatePage/>:path==='/caixa-degustacao'?<TastingPage/>:path==='/personalizados'?<PersonalizedPage/>:path==='/frete'?<><section className="section page-intro"><p className="eyebrow">ENTREGA NO DF</p><h1>Consulte o frete</h1><p>Informe o CEP para consultar a estimativa de entrega.</p><ul className="page-intro__list"><li>Informe o CEP para consultar a estimativa de distância e valor do frete.</li><li>A Nanda confirma a entrega e o valor final pelo WhatsApp.</li></ul></section><Delivery/></>:path==='/privacidade'?<PrivacyPolicy onManageCookies={openCookieSettings}/>:path==='/termos'?<TermsOfUse/>:path==='/'?<Home/>:<section className="section page-intro"><h1>Página não encontrada</h1><a className="button" href="/">Voltar ao início</a></section>}</main><Footer path={path} onManageCookies={openCookieSettings}/>
+ <CookiePreferences settingsOpen={cookieSettings} onManage={openCookieSettings} onClose={closeCookieSettings}/>
+ </>;
 }

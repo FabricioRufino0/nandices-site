@@ -1,0 +1,84 @@
+.legal-page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.legal-page h1 { font-size: clamp(2.75rem, 6vw, 4.5rem); }
+.legal-page h2 {
+  margin-top: 2.25rem;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+.legal-page p { line-height: 1.75; }
+.legal-page a, .legal-link, .cookie-panel a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.legal-page #cookies { scroll-margin-top: 6rem; }
+.legal-link, .site-footer__legal button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.site-footer__legal {
+  display: flex;
+  position: static;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: .875rem;
+}
+.site-footer__legal a, .site-footer__legal button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.site-footer__legal + .site-footer__base { margin-top: 0; }
+.cookie-panel {
+  position: fixed;
+  z-index: 30;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  background: var(--surface);
+  color: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px #17253435;
+}
+.cookie-panel h2 { font-size: 1.75rem; }
+.cookie-panel p {
+  margin: .5rem 0;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.cookie-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+.cookie-panel__actions button {
+  flex: 1 1 12rem;
+  min-height: 44px;
+  padding: .5rem .75rem;
+  background: transparent;
+  color: var(--blue);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cookie-panel__actions button:hover { background: var(--paper); }
