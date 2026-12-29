@@ -39,8 +39,8 @@
 .brand-hero picture{display:block}
 .brand-hero__image{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:center}
 .brand-hero__actions{display:flex;justify-content:center;padding:20px 22px}
-@media(max-width:600px){
- .brand-hero .wordmark{position:static;width:auto;height:auto;margin:0;padding:24px 22px;overflow:visible;clip-path:none;white-space:normal;color:var(--blue);font-size:clamp(64px,12vw,88px);line-height:1}
+@media(max-width:760px){
+ .brand-hero .wordmark{position:static;width:100%;height:auto;margin:0;padding:24px 22px;overflow:visible;clip-path:none;white-space:normal;color:var(--blue);font-size:clamp(64px,12vw,88px);line-height:1}
  .brand-hero .wordmark span{font-size:11px;letter-spacing:.4em;margin-top:12px}
  .brand-hero__image{height:clamp(290px,64vw,430px);aspect-ratio:auto;object-fit:cover;object-position:right center}
 }
